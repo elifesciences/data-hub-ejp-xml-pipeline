@@ -48,6 +48,14 @@ To clear the state:
 
     make dev-clear-state
 
+To find all of the XML files for a manuscript, within the zip files in the `elife-ejp-ftp-db-xml-dump` S3 bucket (requires AWS credentials):
+
+    make dev-find-manuscript-xml MANUSCRIPT_ID=113327
+
+By default, only zip files of the current year are searched. To search other years:
+
+    make dev-find-manuscript-xml MANUSCRIPT_ID=113327 YEARS="2025 2026"
+
 ## Project Folder/Package Organisation
 
 - `ejp_xml_pipeline` package consist of the packages and libraries and functions needed to run the pipeline.
