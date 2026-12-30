@@ -55,6 +55,16 @@ dev-clear-state:
 	aws s3 rm s3://ci-elife-data-pipeline/airflow-config/ejp-xml/ejp-xml-processing-state-test.json
 
 
+dev-find-manuscript-xml:
+	@if [ -z "$(MANUSCRIPT_ID)" ]; then \
+		echo "Usage: make dev-find-manuscript-xml MANUSCRIPT_ID=113327 [YEARS=\"2025 2026\"]"; \
+		exit 1; \
+	fi
+	@$(PYTHON) -m ejp_xml_pipeline.find_manuscript_xml \
+		--manuscript-id="$(MANUSCRIPT_ID)" \
+		$(if $(YEARS),--years $(YEARS))
+
+
 build:
 	$(DOCKER_COMPOSE) build data-hub-pipelines
 
